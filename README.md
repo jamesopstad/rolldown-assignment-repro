@@ -1,8 +1,8 @@
-# Rolldown CJS-ESM Interop Bug: Property Assignment on Default Export
+# Rolldown CJS-ESM Interop Bug: Property Assignment on CJS Module Exports
 
 ## Description
 
-When assigning to a property on a default export from a CommonJS module, Rolldown generates code that fails at runtime. This reproduction uses the `debug` package as an example, but the issue affects any CJS module where you need to assign to a property on the default export.
+When importing a CommonJS module and assigning to a property on `module.exports`, Rolldown generates code that fails at runtime. This reproduction uses the `debug` package as an example, but the issue affects any CJS module where you need to assign to a property on `module.exports`.
 
 ## Error
 
@@ -12,7 +12,7 @@ TypeError: Cannot set property log of [object Object] which has only a getter
 
 ## Root Cause
 
-Rolldown generates inconsistent access patterns for CJS default exports:
+Rolldown generates inconsistent access patterns when wrapping CJS modules for ESM:
 
 - For **function calls**: correctly uses `import_src.default()`
 - For **property assignments**: incorrectly uses `import_src.prop = ...`
