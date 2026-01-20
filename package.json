@@ -1,0 +1,18 @@
+{
+  "name": "rolldown-assignment-repro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rolldown -c rolldown.config.ts",
+    "preview": "node dist/index.js"
+  },
+  "dependencies": {
+    "debug": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/debug": "^4.1.12",
+    "rolldown": "1.0.0-beta.60",
+    "typescript": "^5.7.3"
+  }
+}
